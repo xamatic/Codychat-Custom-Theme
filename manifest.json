@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Global Webchat Themes",
+  "version": "1.0.0",
+  "description": "Apply custom backgrounds and layout tweaks to supported global web chat sites.",
+  "permissions": ["storage", "tabs"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_title": "Global Webchat Themes",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
