@@ -52,9 +52,7 @@ const DEFAULT_SETTINGS = {
   customImageUrl: "",
   backgroundImageUrl: THEMES[0].url,
   blurAmount: 0,
-  brightnessAmount: 0,
-  inputSize: 0,
-  headSize: 50
+  brightnessAmount: 0
 };
 
 const els = {
@@ -64,12 +62,8 @@ const els = {
   customImageUrl: document.getElementById("customImageUrl"),
   blurAmount: document.getElementById("blurAmount"),
   brightnessAmount: document.getElementById("brightnessAmount"),
-  inputSize: document.getElementById("inputSize"),
-  headSize: document.getElementById("headSize"),
   blurOut: document.getElementById("blurOut"),
   brightnessOut: document.getElementById("brightnessOut"),
-  inputOut: document.getElementById("inputOut"),
-  headOut: document.getElementById("headOut"),
   saveBtn: document.getElementById("saveBtn"),
   resetBtn: document.getElementById("resetBtn"),
   addSiteBtn: document.getElementById("addSiteBtn"),
@@ -190,9 +184,7 @@ function normalizeSettings(raw) {
       toNumber(source.brightnessAmount, DEFAULT_SETTINGS.brightnessAmount),
       -1,
       1
-    ),
-    inputSize: clamp(toNumber(source.inputSize, DEFAULT_SETTINGS.inputSize), 0, 20),
-    headSize: clamp(toNumber(source.headSize, DEFAULT_SETTINGS.headSize), 45, 100)
+    )
   };
 }
 
@@ -218,8 +210,6 @@ function updateCustomVisibility() {
 function updateSliderOutput() {
   els.blurOut.textContent = Number(els.blurAmount.value).toFixed(2);
   els.brightnessOut.textContent = Number(els.brightnessAmount.value).toFixed(2);
-  els.inputOut.textContent = Number(els.inputSize.value).toFixed(2);
-  els.headOut.textContent = Number(els.headSize.value).toFixed(2);
 }
 
 function updateCurrentSiteText() {
@@ -282,8 +272,6 @@ function writeForm(settings) {
   els.customImageUrl.value = settings.customImageUrl;
   els.blurAmount.value = String(settings.blurAmount);
   els.brightnessAmount.value = String(settings.brightnessAmount);
-  els.inputSize.value = String(settings.inputSize);
-  els.headSize.value = String(settings.headSize);
   updateCustomVisibility();
   updateSliderOutput();
 }
@@ -298,9 +286,7 @@ function readForm() {
     customImageUrl,
     backgroundImageUrl: getThemeUrl(themeId, customImageUrl),
     blurAmount: els.blurAmount.value,
-    brightnessAmount: els.brightnessAmount.value,
-    inputSize: els.inputSize.value,
-    headSize: els.headSize.value
+    brightnessAmount: els.brightnessAmount.value
   });
 }
 
@@ -481,9 +467,7 @@ async function init() {
 
   for (const slider of [
     els.blurAmount,
-    els.brightnessAmount,
-    els.inputSize,
-    els.headSize
+    els.brightnessAmount
   ]) {
     slider.addEventListener("input", updateSliderOutput);
   }

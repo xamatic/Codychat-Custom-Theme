@@ -8,9 +8,7 @@ const DEFAULT_SETTINGS = {
   customImageUrl: "",
   backgroundImageUrl: "https://i.imgur.com/RbXdpcx.gif",
   blurAmount: 0,
-  brightnessAmount: 0,
-  inputSize: 0,
-  headSize: 50
+  brightnessAmount: 0
 };
 
 const DEFAULT_APPROVED_SITES = [
@@ -132,9 +130,7 @@ function normalizeSettings(raw) {
       toNumber(source.brightnessAmount, DEFAULT_SETTINGS.brightnessAmount),
       -1,
       1
-    ),
-    inputSize: clamp(toNumber(source.inputSize, DEFAULT_SETTINGS.inputSize), 0, 20),
-    headSize: clamp(toNumber(source.headSize, DEFAULT_SETTINGS.headSize), 45, 100)
+    )
   };
 }
 
@@ -159,7 +155,7 @@ body {
 }
 
 #chat_head {
-  height: calc(${settings.headSize}px) !important;
+  height: 50px !important;
 }
 
 #wrap_footer {
@@ -167,11 +163,7 @@ body {
 }
 
 #main_input {
-  height: calc(5vh + ${settings.inputSize}px) !important;
-}
-
-#warp_show_chat {
-  height: calc(95dvh - ${settings.inputSize}px - ${settings.headSize}px) !important;
+  height: 5vh !important;
 }
 
 div[id^="top_chat_container"] {
